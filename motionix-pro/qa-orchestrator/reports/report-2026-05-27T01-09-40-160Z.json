@@ -1,0 +1,326 @@
+{
+  "sessionId": "qa-1779844173457-8jnb24",
+  "startTime": "2026-05-27T01:09:33.457Z",
+  "endTime": "2026-05-27T01:09:40.160Z",
+  "duration": 6703,
+  "phases": [
+    {
+      "name": "init",
+      "status": "started",
+      "timestamp": "2026-05-27T01:09:33.457Z",
+      "mode": "full"
+    },
+    {
+      "name": "connect",
+      "status": "started",
+      "timestamp": "2026-05-27T01:09:33.458Z"
+    },
+    {
+      "name": "init",
+      "status": "completed",
+      "timestamp": "2026-05-27T01:09:40.142Z",
+      "duration": "6.7s",
+      "next": "diagnose",
+      "reason": "12 tests failed"
+    },
+    {
+      "name": "complete",
+      "status": "completed",
+      "timestamp": "2026-05-27T01:09:40.160Z"
+    }
+  ],
+  "services": {},
+  "tests": [
+    {
+      "name": "Health endpoint",
+      "endpoint": "http://localhost:3001/api/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Diagnostics endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Timeline endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/timeline",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Logs endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/logs",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Providers endpoint",
+      "endpoint": "http://localhost:3001/api/providers",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Active providers",
+      "endpoint": "http://localhost:3001/api/providers/active",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Auth health",
+      "endpoint": "http://localhost:3001/api/auth/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Architecture",
+      "endpoint": "http://localhost:3001/api/system/architecture",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Metrics",
+      "endpoint": "http://localhost:3001/api/system/metrics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "System health",
+      "endpoint": "http://localhost:3001/api/system/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Health endpoint",
+      "endpoint": "http://localhost:3001/api/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Diagnostics endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Timeline endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/timeline",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Logs endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/logs",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Providers endpoint",
+      "endpoint": "http://localhost:3001/api/providers",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Active providers",
+      "endpoint": "http://localhost:3001/api/providers/active",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Auth health",
+      "endpoint": "http://localhost:3001/api/auth/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Architecture",
+      "endpoint": "http://localhost:3001/api/system/architecture",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Metrics",
+      "endpoint": "http://localhost:3001/api/system/metrics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "System health",
+      "endpoint": "http://localhost:3001/api/system/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "test_pass09a.js",
+      "file": "test_pass09a.js",
+      "passed": false,
+      "exitCode": 1,
+      "detail": "exit 1",
+      "output": "node:internal/modules/cjs/loader:1503\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'D:\\1. Motionix Pro ae tool\\motionix-pro\\test_pass09a.js'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1285:25)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.16.0\r\n"
+    },
+    {
+      "name": "test_pass09b.js",
+      "file": "test_pass09b.js",
+      "passed": false,
+      "exitCode": 1,
+      "detail": "exit 1",
+      "output": "node:internal/modules/cjs/loader:1503\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'D:\\1. Motionix Pro ae tool\\motionix-pro\\test_pass09b.js'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1285:25)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.16.0\r\n"
+    }
+  ],
+  "diagnostics": {
+    "timestamp": 1779844180147,
+    "version": "1.0.0",
+    "traceId": "trace_1779844180145_14890f87144b",
+    "providers": {
+      "active": {},
+      "linkedAccounts": [],
+      "modelRouting": []
+    },
+    "websocket": {
+      "activeConnections": 0,
+      "channels": []
+    },
+    "sse": {
+      "activeClients": 0
+    },
+    "oauth": {
+      "activeFlows": [],
+      "callbackPort": 9800,
+      "callbackServerActive": false
+    },
+    "stream": {
+      "activeStreams": 0,
+      "metrics": {
+        "activeStreams": 0,
+        "totalStreams": 0,
+        "completedStreams": 0,
+        "interruptedStreams": 0,
+        "degradedStreams": 0,
+        "fallbackStreams": 0,
+        "totalInterruptions": 0,
+        "totalDegradedEvents": 0,
+        "providerMetrics": {},
+        "recentInterruptions": [],
+        "recentDegraded": []
+      }
+    },
+    "plugin": {
+      "connected": false,
+      "state": "disconnected"
+    },
+    "recentErrors": [],
+    "errorsByType": {},
+    "executionTimeline": {
+      "total": 3,
+      "byType": {
+        "System_Startup": 3
+      },
+      "recentTypes": [
+        [
+          "System_Startup",
+          3
+        ]
+      ]
+    },
+    "verbose": {
+      "timelineEvents": [
+        {
+          "id": "evt_1779844179104_6p6rpt",
+          "type": "System_Startup",
+          "timestamp": 1779844179104,
+          "traceId": null,
+          "flowId": null,
+          "sessionId": null,
+          "provider": null,
+          "category": null,
+          "message": "Backend starting",
+          "metadata": {
+            "version": "1.0.0"
+          },
+          "duration": null
+        },
+        {
+          "id": "evt_1779844179123_swt8i5",
+          "type": "System_Startup",
+          "timestamp": 1779844179123,
+          "traceId": null,
+          "flowId": null,
+          "sessionId": null,
+          "provider": null,
+          "category": null,
+          "message": "All services initialized",
+          "metadata": {
+            "providers": []
+          },
+          "duration": null
+        },
+        {
+          "id": "evt_1779844179126_vhe2cv",
+          "type": "System_Startup",
+          "timestamp": 1779844179126,
+          "traceId": null,
+          "flowId": null,
+          "sessionId": null,
+          "provider": null,
+          "category": null,
+          "message": "Server listening on port 3001",
+          "metadata": null,
+          "duration": null
+        }
+      ],
+      "ringLogs": [
+        {
+          "timestamp": 1779844179105,
+          "category": "System",
+          "level": "info",
+          "message": "Backend initialized",
+          "traceId": null,
+          "sessionId": null,
+          "flowId": null,
+          "provider": null,
+          "duration": null,
+          "error": null,
+          "metadata": {
+            "port": 3001,
+            "verbose": true
+          }
+        }
+      ],
+      "memoryUsage": {
+        "rss": 66768896,
+        "heapTotal": 31662080,
+        "heapUsed": 12727824,
+        "external": 2562012,
+        "arrayBuffers": 31201
+      }
+    }
+  },
+  "patches": [],
+  "cleanup": [],
+  "issues": [],
+  "verified": [],
+  "traceIds": [],
+  "staleFilesRemoved": [],
+  "remainingIssues": []
+}

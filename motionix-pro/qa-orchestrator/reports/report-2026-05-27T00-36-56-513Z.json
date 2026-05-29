@@ -1,0 +1,29 @@
+{
+  "sessionId": "qa-1779842216485-1dewds",
+  "startTime": "2026-05-27T00:36:56.485Z",
+  "endTime": "2026-05-27T00:36:56.513Z",
+  "duration": 28,
+  "phases": [
+    {
+      "name": "init",
+      "status": "started",
+      "timestamp": "2026-05-27T00:36:56.485Z",
+      "mode": "full"
+    },
+    {
+      "name": "complete",
+      "status": "completed",
+      "timestamp": "2026-05-27T00:36:56.512Z"
+    }
+  ],
+  "services": {},
+  "tests": [],
+  "diagnostics": {},
+  "patches": [],
+  "cleanup": [],
+  "issues": [],
+  "verified": [],
+  "traceIds": [],
+  "staleFilesRemoved": [],
+  "remainingIssues": []
+}

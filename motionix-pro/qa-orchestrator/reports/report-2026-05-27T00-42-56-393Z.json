@@ -1,0 +1,48 @@
+{
+  "sessionId": "qa-1779842568331-u12yn3",
+  "startTime": "2026-05-27T00:42:48.331Z",
+  "endTime": "2026-05-27T00:42:56.393Z",
+  "duration": 8062,
+  "phases": [
+    {
+      "name": "init",
+      "status": "started",
+      "timestamp": "2026-05-27T00:42:48.332Z",
+      "mode": "full"
+    },
+    {
+      "name": "cleanup",
+      "status": "completed",
+      "timestamp": "2026-05-27T00:42:56.392Z"
+    },
+    {
+      "name": "init",
+      "status": "completed",
+      "timestamp": "2026-05-27T00:42:56.392Z",
+      "duration": "8.1s",
+      "next": "report",
+      "reason": "cleanup done"
+    },
+    {
+      "name": "complete",
+      "status": "completed",
+      "timestamp": "2026-05-27T00:42:56.392Z"
+    }
+  ],
+  "services": {},
+  "tests": [],
+  "diagnostics": {},
+  "patches": [],
+  "cleanup": [],
+  "issues": [
+    {
+      "severity": "fatal",
+      "detail": "Failed to start services",
+      "file": "orchestrator"
+    }
+  ],
+  "verified": [],
+  "traceIds": [],
+  "staleFilesRemoved": [],
+  "remainingIssues": []
+}

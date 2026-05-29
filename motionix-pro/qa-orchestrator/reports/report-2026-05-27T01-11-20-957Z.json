@@ -1,0 +1,326 @@
+{
+  "sessionId": "qa-1779844264620-r2krag",
+  "startTime": "2026-05-27T01:11:04.620Z",
+  "endTime": "2026-05-27T01:11:20.957Z",
+  "duration": 16337,
+  "phases": [
+    {
+      "name": "init",
+      "status": "started",
+      "timestamp": "2026-05-27T01:11:04.621Z",
+      "mode": "full"
+    },
+    {
+      "name": "connect",
+      "status": "started",
+      "timestamp": "2026-05-27T01:11:04.621Z"
+    },
+    {
+      "name": "init",
+      "status": "completed",
+      "timestamp": "2026-05-27T01:11:20.941Z",
+      "duration": "16.3s",
+      "next": "diagnose",
+      "reason": "10 tests failed"
+    },
+    {
+      "name": "complete",
+      "status": "completed",
+      "timestamp": "2026-05-27T01:11:20.956Z"
+    }
+  ],
+  "services": {},
+  "tests": [
+    {
+      "name": "Health endpoint",
+      "endpoint": "http://localhost:3001/api/health",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Diagnostics endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Timeline endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/timeline",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Logs endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/logs",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Providers endpoint",
+      "endpoint": "http://localhost:3001/api/providers",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Active providers",
+      "endpoint": "http://localhost:3001/api/providers/active",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Auth health",
+      "endpoint": "http://localhost:3001/api/auth/health",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Architecture",
+      "endpoint": "http://localhost:3001/api/system/architecture",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Metrics",
+      "endpoint": "http://localhost:3001/api/system/metrics",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "System health",
+      "endpoint": "http://localhost:3001/api/system/health",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Health endpoint",
+      "endpoint": "http://localhost:3001/api/health",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Diagnostics endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Timeline endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/timeline",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Logs endpoint",
+      "endpoint": "http://localhost:3001/api/system/diagnostics/logs",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Providers endpoint",
+      "endpoint": "http://localhost:3001/api/providers",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Active providers",
+      "endpoint": "http://localhost:3001/api/providers/active",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Auth health",
+      "endpoint": "http://localhost:3001/api/auth/health",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Architecture",
+      "endpoint": "http://localhost:3001/api/system/architecture",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "Metrics",
+      "endpoint": "http://localhost:3001/api/system/metrics",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "System health",
+      "endpoint": "http://localhost:3001/api/system/health",
+      "passed": false,
+      "error": "fetch failed",
+      "detail": "fetch failed"
+    },
+    {
+      "name": "test_pass09a.js",
+      "file": "test_pass09a.js",
+      "passed": true,
+      "exitCode": 0,
+      "detail": "exit 0",
+      "output": "=== PASS 09A Validation ===\n\nStarting backend...\n{\"timestamp\":1779844268407,\"category\":\"System\",\"level\":\"info\",\"message\":\"Backend initialized\",\"traceId\":null,\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n[SecureTokenVault] Migration skipped: new vault dir already has 2 files\n[SecureTokenVault] Initialized (dir=D:\\1. Motionix Pro ae tool\\motionix-pro\\backend\\data\\vault, mode=disk, keyVersion=1)\n[HealthMonitor] Started with interval 60000 ms\n[Orchestrator] promptOptimizationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental optimization) — will lazily construct on first getComponent() access\n[Phase5] LiveSyncService started\n[Orchestrator] agentPreparationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental agent system) — will lazily construct on first getComponent() access\n[Orchestrator] taskGraphPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental task graph) — will lazily construct on first getComponent() access\n[Orchestrator] toolExecutionPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental tool execution) — will lazily construct on first getComponent() access\n[Orchestrator] futureAutonomousHooks DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental hooks system) — will lazily construct on first getComponent() access\n[Orchestrator] 5 DEAD/EXPERIMENTAL systems deferred from EAGER init. Lazy construction on first access only.\n[Pass09A] Realtime infrastructure initialized (runtimeEventBus, webSocketBridge, subscriptionManager, heartbeatManager, diagnosticsChannel)\n[Pass09B] Live propagation emitters initialized (providerStateEmitter, authStateEmitter, reconnectStateEmitter, entitlementStateEmitter)\n[Pass09D] Runtime telemetry and event trace initialized (runtimeTelemetryEmitter, eventTraceManager)\n[Providers] Configuration warnings:\n  ⚠  [google] API key not configured — set GOOGLE_AI_API_KEY or GOOGLE_API_KEY\n  ⚠  [openai] OAuth client ID not configured — set OPENAI_CLIENT_ID or OPENAI_OAUTH_CLIENT_ID\n  ⚠  [openai] API key not configured — set OPENAI_API_KEY\n  ⚠  [anthropic] OAuth client ID not configured — set ANTHROPIC_CLIENT_ID or ANTHROPIC_OAUTH_CLIENT_ID\n  ⚠  [anthropic] API key not configured — set ANTHROPIC_API_KEY\n  ⚠  [grok] API key not configured — set GROK_API_KEY or XAI_API_KEY\n  ⚠  [gemini] API key not configured — set GOOGLE_AI_API_KEY or GOOGLE_API_KEY\n[Persistence] Vault: D:\\1. Motionix Pro ae tool\\motionix-pro\\backend\\data\\vault (0 cached, 2 files, keyVersion=1)\n[Persistence] Provider states: 0/6 authenticated after restore\nMotionix Pro backend running on port 3001\n\n--- Running tests ---\n\n[Test 1] HTTP health\n  ✓ Status ok\n  ✓ Version string\n  ✓ Uptime > 0\n\n[Test 2] WS connection\n{\"timestamp\":1779844268455,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/health 200\",\"traceId\":\"trace_1779844268452_01553750d8b0\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":3,\"error\":null,\"metadata\":null}\n  ✓ Connected to /ws/live\n\n[Test 3] Multiple concurrent connections\n  ✓ 5 concurrent connections\n\n[Test 4] Subscribe flow\n  ✓ Snapshot on connect\n  ✓ Snapshot has data\n  ✓ Subscribe acknowledged\n  ✓ Correct channel subscribed\n\n[Test 5] Invalid messages\n  ✓ Invalid JSON error\n  ✓ Missing type error\n  ✓ Unknown type error\n\n[Test 6] Existing services unaffected\n{\"timestamp\":1779844270187,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/live/state 200\",\"traceId\":\"trace_1779844270187_15771019135e\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844270187,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/ae/status 200\",\"traceId\":\"trace_1779844270187_438ad08d01ab\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844270188,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/health 200\",\"traceId\":\"trace_1779844270187_6735c99ddcb1\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":1,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844270188,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/auth/orchestrator/providers 200\",\"traceId\":\"trace_1779844270184_5519a67b84d9\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":4,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844270188,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/providers 200\",\"traceId\":\"trace_1779844270186_1b601ce13497\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":2,\"error\":null,\"metadata\":null}\n  ✓ Auth providers endpoint\n  ✓ Live state endpoint\n  ✓ AE status endpoint\n  ✓ Health endpoint\n  ✓ Providers endpoint\n\n[Test 7] Unsubscribe\n  ✓ Unsubscribe acknowledged\n\n[Test 8] Ping/pong\n  ✓ Pong received\n\n[Test 9] Connection identity\n  ✓ Client 1 snapshot\n  ✓ Client 2 snapshot\n  ✓ Client 1 subscribed\n  ✓ Client 2 subscribed\n\n[Test 10] Concurrent traffic stability\n  ✓ Connection alive after traffic\n\n--- Cleanup ---\n\n=== Results: 24 passed, 0 failed ===\n"
+    },
+    {
+      "name": "test_pass09b.js",
+      "file": "test_pass09b.js",
+      "passed": true,
+      "exitCode": 0,
+      "detail": "exit 0",
+      "output": "=== PASS 09B Validation ===\n\nStarting backend...\n{\"timestamp\":1779844274188,\"category\":\"System\",\"level\":\"info\",\"message\":\"Backend initialized\",\"traceId\":null,\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n[SecureTokenVault] Migration skipped: new vault dir already has 2 files\n[SecureTokenVault] Initialized (dir=D:\\1. Motionix Pro ae tool\\motionix-pro\\backend\\data\\vault, mode=disk, keyVersion=1)\n[HealthMonitor] Started with interval 60000 ms\n[Orchestrator] promptOptimizationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental optimization) — will lazily construct on first getComponent() access\n[Phase5] LiveSyncService started\n[Orchestrator] agentPreparationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental agent system) — will lazily construct on first getComponent() access\n[Orchestrator] taskGraphPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental task graph) — will lazily construct on first getComponent() access\n[Orchestrator] toolExecutionPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental tool execution) — will lazily construct on first getComponent() access\n[Orchestrator] futureAutonomousHooks DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental hooks system) — will lazily construct on first getComponent() access\n[Orchestrator] 5 DEAD/EXPERIMENTAL systems deferred from EAGER init. Lazy construction on first access only.\n[Pass09A] Realtime infrastructure initialized (runtimeEventBus, webSocketBridge, subscriptionManager, heartbeatManager, diagnosticsChannel)\n[Pass09B] Live propagation emitters initialized (providerStateEmitter, authStateEmitter, reconnectStateEmitter, entitlementStateEmitter)\n[Pass09D] Runtime telemetry and event trace initialized (runtimeTelemetryEmitter, eventTraceManager)\n[Providers] Configuration warnings:\n  ⚠  [google] API key not configured — set GOOGLE_AI_API_KEY or GOOGLE_API_KEY\n  ⚠  [openai] OAuth client ID not configured — set OPENAI_CLIENT_ID or OPENAI_OAUTH_CLIENT_ID\n  ⚠  [openai] API key not configured — set OPENAI_API_KEY\n  ⚠  [anthropic] OAuth client ID not configured — set ANTHROPIC_CLIENT_ID or ANTHROPIC_OAUTH_CLIENT_ID\n  ⚠  [anthropic] API key not configured — set ANTHROPIC_API_KEY\n  ⚠  [grok] API key not configured — set GROK_API_KEY or XAI_API_KEY\n  ⚠  [gemini] API key not configured — set GOOGLE_AI_API_KEY or GOOGLE_API_KEY\n[Persistence] Vault: D:\\1. Motionix Pro ae tool\\motionix-pro\\backend\\data\\vault (0 cached, 2 files, keyVersion=1)\n[Persistence] Provider states: 0/6 authenticated after restore\nMotionix Pro backend running on port 3001\n\n--- Running tests ---\n\n[Test 1] ProviderStateEmitter - state observation\n  ✓ Backend health ok\n{\"timestamp\":1779844275251,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/health 200\",\"traceId\":\"trace_1779844275247_3906ed728bdb\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":4,\"error\":null,\"metadata\":null}\n  ✓ Providers endpoint accessible\n\n[Test 2] AuthStateEmitter - auth endpoint unaffected\n{\"timestamp\":1779844275257,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/providers 200\",\"traceId\":\"trace_1779844275255_cd43142cb354\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":2,\"error\":null,\"metadata\":null}\n  ✓ Auth orchestrator endpoint accessible\n\n[Test 3] RuntimeEventBus - event propagation\n{\"timestamp\":1779844275259,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/auth/orchestrator/providers 200\",\"traceId\":\"trace_1779844275259_70a869df45da\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n  ✓ Snapshot received\n  ✓ Subscribe acknowledged\n\n[Test 4] RuntimeEventBus - channel validation\n  ✓ Health endpoint unchanged\n\n[Test 5] Existing services unaffected\n{\"timestamp\":1779844277282,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/health 200\",\"traceId\":\"trace_1779844277282_8c78fcb6e3fb\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844277283,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/health 200\",\"traceId\":\"trace_1779844277283_0cae667e405f\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844277286,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/live/state 200\",\"traceId\":\"trace_1779844277286_1c36afc2dc22\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844277287,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/ae/status 200\",\"traceId\":\"trace_1779844277286_3add7d7716bf\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":1,\"error\":null,\"metadata\":null}\n  ✓ Health endpoint\n  ✓ Providers endpoint\n  ✓ Auth orchestrator endpoint\n  ✓ Live state endpoint\n  ✓ AE status endpoint\n\n[Test 6] ReconnectController - no regressions\n{\"timestamp\":1779844277287,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/providers 200\",\"traceId\":\"trace_1779844277285_d85407dfe9f9\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":2,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844277287,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/auth/orchestrator/providers 200\",\"traceId\":\"trace_1779844277285_e5ee9e42117e\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":2,\"error\":null,\"metadata\":null}\n{\"timestamp\":1779844277288,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/auth/orchestrator/providers 200\",\"traceId\":\"trace_1779844277288_0ad13dbb22df\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":null,\"error\":null,\"metadata\":null}\n  ✓ Auth providers response valid\n\n[Test 7] EntitlementDetector - no regressions\n  ✓ Entitlement pathway ok\n\n[Test 8] RuntimeEventBus - channel pattern validation\n  ✓ Provider channels defined\n\n[Test 9] Emitter initialization\n  ✓ Pass09B emitters initialized\n\n[Test 10] Structural validation\n  ✓ ProviderStateEmitter.js exists\n  ✓ AuthStateEmitter.js exists\n  ✓ ReconnectStateEmitter.js exists\n  ✓ EntitlementStateEmitter.js exists\n  ✓ ProviderStateEmitter imported\n  ✓ AuthStateEmitter imported\n  ✓ ReconnectStateEmitter imported\n  ✓ EntitlementStateEmitter imported\n\n--- Cleanup ---\n{\"timestamp\":1779844277290,\"category\":\"System\",\"level\":\"info\",\"message\":\"GET /api/auth/orchestrator/providers 200\",\"traceId\":\"trace_1779844277289_9d14c9a00300\",\"sessionId\":null,\"flowId\":null,\"provider\":null,\"duration\":1,\"error\":null,\"metadata\":null}\n\n=== Results: 23 passed, 0 failed ===\n"
+    }
+  ],
+  "diagnostics": {
+    "timestamp": 1779844280950,
+    "version": "1.0.0",
+    "traceId": "trace_1779844280948_f66bcfe6fb69",
+    "providers": {
+      "active": {},
+      "linkedAccounts": [],
+      "modelRouting": []
+    },
+    "websocket": {
+      "activeConnections": 0,
+      "channels": []
+    },
+    "sse": {
+      "activeClients": 0
+    },
+    "oauth": {
+      "activeFlows": [],
+      "callbackPort": 9800,
+      "callbackServerActive": false
+    },
+    "stream": {
+      "activeStreams": 0,
+      "metrics": {
+        "activeStreams": 0,
+        "totalStreams": 0,
+        "completedStreams": 0,
+        "interruptedStreams": 0,
+        "degradedStreams": 0,
+        "fallbackStreams": 0,
+        "totalInterruptions": 0,
+        "totalDegradedEvents": 0,
+        "providerMetrics": {},
+        "recentInterruptions": [],
+        "recentDegraded": []
+      }
+    },
+    "plugin": {
+      "connected": false,
+      "state": "disconnected"
+    },
+    "recentErrors": [],
+    "errorsByType": {},
+    "executionTimeline": {
+      "total": 3,
+      "byType": {
+        "System_Startup": 3
+      },
+      "recentTypes": [
+        [
+          "System_Startup",
+          3
+        ]
+      ]
+    },
+    "verbose": {
+      "timelineEvents": [
+        {
+          "id": "evt_1779844279922_z5sckx",
+          "type": "System_Startup",
+          "timestamp": 1779844279922,
+          "traceId": null,
+          "flowId": null,
+          "sessionId": null,
+          "provider": null,
+          "category": null,
+          "message": "Backend starting",
+          "metadata": {
+            "version": "1.0.0"
+          },
+          "duration": null
+        },
+        {
+          "id": "evt_1779844279940_tnalco",
+          "type": "System_Startup",
+          "timestamp": 1779844279940,
+          "traceId": null,
+          "flowId": null,
+          "sessionId": null,
+          "provider": null,
+          "category": null,
+          "message": "All services initialized",
+          "metadata": {
+            "providers": []
+          },
+          "duration": null
+        },
+        {
+          "id": "evt_1779844279942_zu15fy",
+          "type": "System_Startup",
+          "timestamp": 1779844279942,
+          "traceId": null,
+          "flowId": null,
+          "sessionId": null,
+          "provider": null,
+          "category": null,
+          "message": "Server listening on port 3001",
+          "metadata": null,
+          "duration": null
+        }
+      ],
+      "ringLogs": [
+        {
+          "timestamp": 1779844279923,
+          "category": "System",
+          "level": "info",
+          "message": "Backend initialized",
+          "traceId": null,
+          "sessionId": null,
+          "flowId": null,
+          "provider": null,
+          "duration": null,
+          "error": null,
+          "metadata": {
+            "port": 3001,
+            "verbose": true
+          }
+        }
+      ],
+      "memoryUsage": {
+        "rss": 66981888,
+        "heapTotal": 31399936,
+        "heapUsed": 12730224,
+        "external": 2562012,
+        "arrayBuffers": 31201
+      }
+    }
+  },
+  "patches": [],
+  "cleanup": [],
+  "issues": [],
+  "verified": [],
+  "traceIds": [],
+  "staleFilesRemoved": [],
+  "remainingIssues": []
+}

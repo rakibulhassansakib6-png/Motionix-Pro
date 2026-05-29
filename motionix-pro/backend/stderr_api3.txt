@@ -1,0 +1,29 @@
+[SecureTokenVault] Migration failed for health_cache_openai.vault.json: Unsupported state or unable to authenticate data
+[SecureTokenVault] Migration failed for openai.vault.json: Unsupported state or unable to authenticate data
+[Orchestrator] promptOptimizationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental optimization) — will lazily construct on first getComponent() access
+[Orchestrator] agentPreparationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental agent system) — will lazily construct on first getComponent() access
+[Orchestrator] taskGraphPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental task graph) — will lazily construct on first getComponent() access
+[Orchestrator] toolExecutionPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental tool execution) — will lazily construct on first getComponent() access
+[Orchestrator] futureAutonomousHooks DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental hooks system) — will lazily construct on first getComponent() access
+[Orchestrator] 5 DEAD/EXPERIMENTAL systems deferred from EAGER init. Lazy construction on first access only.
+node:events:491
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::3001
+    at Server.setupListenHandle [as _listen2] (node:net:1740:16)
+    at listenInCluster (node:net:1788:12)
+    at Server.listen (node:net:1876:7)
+    at start (D:\1. Motionix Pro ae tool\motionix-pro\backend\src\index.js:154:10)
+Emitted 'error' event on WebSocketServer instance at:
+    at Server.emit (node:events:513:28)
+    at emitErrorNT (node:net:1767:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 3001
+}
+
+Node.js v18.16.1

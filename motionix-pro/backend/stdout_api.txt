@@ -1,0 +1,20 @@
+[SecureTokenVault] Migration complete: 0 migrated, 2 failed from C:\Users\Hasib\AppData\Local\Temp\motionix\vault
+[SecureTokenVault] Initialized (dir=D:\1. Motionix Pro ae tool\motionix-pro\backend\data\vault, mode=disk, keyVersion=1)
+[AuthOrchestrator] Restore summary: 0 vault, 0 env-seeded, 6 disconnected, 0 expired
+[AuthOrchestrator] Vault diagnostics: dir=D:\1. Motionix Pro ae tool\motionix-pro\backend\data\vault cache=0 files=0
+[HealthMonitor] Started with interval 60000 ms
+[Phase5] LiveSyncService started
+[Persistence] Vault: D:\1. Motionix Pro ae tool\motionix-pro\backend\data\vault (0 cached, 0 files, keyVersion=1)
+[Persistence] Provider states: 0/6 authenticated after restore
+Motionix Pro backend running on port 3001
+[OAuthManager] flow_created: {"provider":"openai","flowId":"oauth_openai_1779786362393_4db855cf","callbackPort":0}
+[CallbackServer] started: port=9800 flow=oauth_openai_1779786362393_4db855cf
+[Auth] openai: oauth_flow_started
+[OAuthManager] flow_cancelled: {"provider":"openai","flowId":"oauth_openai_1779786362393_4db855cf"}
+[CallbackServer] stopped: port=9800 reason=destroy
+[OAuthManager] flow_created: {"provider":"openai","flowId":"oauth_openai_1779786394601_41faef88","callbackPort":0}
+[CallbackServer] started: port=9800 flow=oauth_openai_1779786394601_41faef88
+[Auth] openai: oauth_flow_started
+[CallbackServer] timeout: port=9800 flow=oauth_openai_1779786394601_41faef88
+[CallbackServer] stopped: port=9800 reason=timeout
+[OAuthManager] flow_expired: {"provider":"openai","flowId":"oauth_openai_1779786394601_41faef88"}

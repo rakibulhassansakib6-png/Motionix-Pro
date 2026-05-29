@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest
+  Version="8.0"
+  ExtensionBundleId="com.motionix.pro"
+  ExtensionBundleVersion="1.0.0"
+  ExtensionBundleName="Motionix Pro">
+
+  <ExtensionList>
+    <Extension Id="com.motionix.pro.panel" Version="1.0.0"/>
+  </ExtensionList>
+
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="AEFT" Version="22.0"/>
+      <Host Name="AEFT" Version="23.0"/>
+      <Host Name="AEFT" Version="24.0"/>
+      <Host Name="AEFT" Version="25.0"/>
+    </HostList>
+    <LocaleList>
+      <Locale Code="All"/>
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="11.0"/>
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+
+  <DispatchInfoList>
+    <Extension Id="com.motionix.pro.panel">
+      <DispatchInfo>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Motionix Pro</Menu>
+          <Geometry>
+            <Size>
+              <Width>1280</Width>
+              <Height>800</Height>
+            </Size>
+            <MinSize>
+              <Width>400</Width>
+              <Height>300</Height>
+            </MinSize>
+          </Geometry>
+        </UI>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

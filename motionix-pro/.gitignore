@@ -1,0 +1,33 @@
+node_modules/
+dist/
+build/
+.env
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AE Plugin
+*.aep~
+*.aep.auto-save
+ae-plugin/build/
+ae-plugin/.cache/
+
+# Frontend
+frontend/build/
+frontend/.cache/
+
+# Backend
+backend/.cache/
+backend/build/
+
+# CEP
+*.zxplocalstorage
+*.log

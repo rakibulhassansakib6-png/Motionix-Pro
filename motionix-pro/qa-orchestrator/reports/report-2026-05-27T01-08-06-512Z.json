@@ -1,0 +1,205 @@
+{
+  "sessionId": "qa-1779844086419-7xj24c",
+  "startTime": "2026-05-27T01:08:06.419Z",
+  "endTime": "2026-05-27T01:08:06.511Z",
+  "duration": 92,
+  "phases": [
+    {
+      "name": "init",
+      "status": "started",
+      "timestamp": "2026-05-27T01:08:06.420Z",
+      "mode": "full"
+    },
+    {
+      "name": "connect",
+      "status": "started",
+      "timestamp": "2026-05-27T01:08:06.420Z"
+    },
+    {
+      "name": "connect",
+      "status": "passed",
+      "timestamp": "2026-05-27T01:08:06.437Z",
+      "detail": "backend already running"
+    },
+    {
+      "name": "init",
+      "status": "completed",
+      "timestamp": "2026-05-27T01:08:06.508Z",
+      "duration": "0.1s",
+      "next": "diagnose",
+      "reason": "12 tests failed"
+    },
+    {
+      "name": "complete",
+      "status": "completed",
+      "timestamp": "2026-05-27T01:08:06.511Z"
+    }
+  ],
+  "services": {},
+  "tests": [
+    {
+      "name": "Health endpoint",
+      "endpoint": "/api/health",
+      "passed": false,
+      "error": "read ECONNRESET",
+      "detail": "read ECONNRESET"
+    },
+    {
+      "name": "Diagnostics endpoint",
+      "endpoint": "/api/system/diagnostics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Timeline endpoint",
+      "endpoint": "/api/system/diagnostics/timeline",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Logs endpoint",
+      "endpoint": "/api/system/diagnostics/logs",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Providers endpoint",
+      "endpoint": "/api/providers",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Active providers",
+      "endpoint": "/api/providers/active",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Auth health",
+      "endpoint": "/api/auth/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Architecture",
+      "endpoint": "/api/system/architecture",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Metrics",
+      "endpoint": "/api/system/metrics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Frontend health",
+      "endpoint": "/api/health/summary",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Health endpoint",
+      "endpoint": "/api/health",
+      "passed": false,
+      "error": "read ECONNRESET",
+      "detail": "read ECONNRESET"
+    },
+    {
+      "name": "Diagnostics endpoint",
+      "endpoint": "/api/system/diagnostics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Timeline endpoint",
+      "endpoint": "/api/system/diagnostics/timeline",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Logs endpoint",
+      "endpoint": "/api/system/diagnostics/logs",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Providers endpoint",
+      "endpoint": "/api/providers",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Active providers",
+      "endpoint": "/api/providers/active",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Auth health",
+      "endpoint": "/api/auth/health",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Architecture",
+      "endpoint": "/api/system/architecture",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Metrics",
+      "endpoint": "/api/system/metrics",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "Frontend health",
+      "endpoint": "/api/health/summary",
+      "passed": false,
+      "error": "",
+      "detail": ""
+    },
+    {
+      "name": "test_pass09a.js",
+      "file": "test_pass09a.js",
+      "passed": false,
+      "exitCode": 1,
+      "detail": "exit 1",
+      "output": "node:internal/modules/cjs/loader:1503\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'D:\\1. Motionix Pro ae tool\\motionix-pro\\test_pass09a.js'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1285:25)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.16.0\r\n"
+    },
+    {
+      "name": "test_pass09b.js",
+      "file": "test_pass09b.js",
+      "passed": false,
+      "exitCode": 1,
+      "detail": "exit 1",
+      "output": "node:internal/modules/cjs/loader:1503\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'D:\\1. Motionix Pro ae tool\\motionix-pro\\test_pass09b.js'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1285:25)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.16.0\r\n"
+    }
+  ],
+  "diagnostics": {},
+  "patches": [],
+  "cleanup": [],
+  "issues": [],
+  "verified": [],
+  "traceIds": [],
+  "staleFilesRemoved": [],
+  "remainingIssues": []
+}
