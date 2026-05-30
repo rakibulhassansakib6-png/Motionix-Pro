@@ -122,6 +122,10 @@ module.exports = (aiCreativeOrchestrator) => {
     }
   })
 
+  /**
+   * @deprecated This endpoint is being consolidated into `POST /api/reference/analyze` with task=`explain`.
+   * It will be removed in a future version.
+   */
   router.post('/references/explain', async (req, res) => {
     try {
       const result = await aiCreativeOrchestrator.getComponent('referenceExplanationEngine').explain(req.body.references, req.body.context)
@@ -140,6 +144,10 @@ module.exports = (aiCreativeOrchestrator) => {
     }
   })
 
+  /**
+   * @deprecated This endpoint is being consolidated into `POST /api/reference/analyze` with task=`fuse`.
+   * It will be removed in a future version.
+   */
   router.post('/references/fuse', async (req, res) => {
     try {
       const result = await aiCreativeOrchestrator.getComponent('multiReferenceFusionEngine').fuse(req.body.references, req.body.context)
@@ -185,6 +193,10 @@ module.exports = (aiCreativeOrchestrator) => {
     }
   })
 
+  /**
+   * @deprecated This endpoint is being consolidated into `POST /api/reference/analyze` with task=`analyze-batch`.
+   * It will be removed in a future version.
+   */
   router.post('/references/cinematic-analyze', async (req, res) => {
     try {
       const { references } = req.body
