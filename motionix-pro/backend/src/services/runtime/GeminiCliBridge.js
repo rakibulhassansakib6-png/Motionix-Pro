@@ -48,7 +48,7 @@ class GeminiCliBridge extends EventEmitter {
 
   async generate(model, prompt, options = {}) {
     const startTime = Date.now()
-    const iterable = this._createAsyncIterable(prompt, options)
+    const iterable = this._createAsyncIterable(prompt, { ...options, model: model })
     const tokens = []
     for await (const chunk of iterable) {
       tokens.push(chunk.text || chunk)
@@ -64,7 +64,7 @@ class GeminiCliBridge extends EventEmitter {
 
   async streamGenerate(model, prompt, options = {}) {
     const startTime = Date.now()
-    const stream = this._createAsyncIterable(prompt, options)
+    const stream = this._createAsyncIterable(prompt, { ...options, model: model })
     return {
       provider: 'google',
       content: stream,
@@ -89,7 +89,7 @@ class GeminiCliBridge extends EventEmitter {
       '-p', quote(flatPrompt),
       '-o', 'stream-json'
     ]
-    if (options.model && options.model !== 'gemini-2.0-flash') {
+    if (options.model) {
       parts.push('-m', quote(options.model))
     }
     const cmdLine = parts.join(' ')

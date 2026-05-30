@@ -87,8 +87,8 @@ const initialState = {
   creativeMemoryProfile: null,
   taskRouting: null,
   providerSettings: {
-    activeProvider: 'openai',
-    activeModel: 'gpt-4o',
+    activeProvider: 'google',
+    activeModel: 'gemini-2.5-flash',
     apiKey: '',
     baseUrl: '',
     ...persisted.providerSettings

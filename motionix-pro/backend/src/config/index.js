@@ -34,7 +34,7 @@ module.exports = {
     "google": {
       "baseUrl": process.env.GOOGLE_AI_BASE_URL || "https://generativelanguage.googleapis.com/v1",
       "apiKey": process.env.GOOGLE_AI_API_KEY || "",
-      "models": (process.env.GOOGLE_AI_MODELS || "gemini-2.5-pro,gemini-2.0-flash").split(","),
+      "models": (process.env.GOOGLE_AI_MODELS || "gemini-3.1-pro,gemini-2.5-pro,gemini-2.5-flash,gemini-2.0-flash").split(","),
       "supportsVision": true,
       "supportsStreaming": true
     },

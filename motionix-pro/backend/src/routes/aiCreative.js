@@ -269,8 +269,8 @@ module.exports = (aiCreativeOrchestrator) => {
         styleProfile,
         mood,
         conversationHistory: conversationHistory || [],
-        provider: provider || 'openai',
-        model: model || 'gpt-4o'
+        provider: provider || 'google',
+        model: model || 'gemini-2.5-flash'
       })
 
       res.json({ success: true, ...result })
@@ -529,9 +529,9 @@ module.exports = (aiCreativeOrchestrator) => {
       _buildSSEHeaders(res)
 
       const streamId = _generateStreamId()
-      const useProvider = provider || 'openai'
-      const useModel = model || 'gpt-4o'
-      const messages = chatService._buildMessages(prompt, references || [], styleProfile, mood, conversationHistory || [])
+      const useProvider = provider || 'google'
+      const useModel = model || 'gemini-2.5-flash'
+      const messages = chatService._buildMessages(prompt, references || [], styleProfile, mood, conversationHistory || [], useProvider, useModel)
       const assembledPrompt = chatService._assemblePrompt(messages)
 
       let streamTimedOut = false

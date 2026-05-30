@@ -8,7 +8,9 @@ const MODEL_SPECIFICS = {
   'claude-3-5-sonnet': { contextWindow: 200000, maxOutput: 8192, vision: true, functions: true, jsonMode: false, costPer1kInput: 0.003, costPer1kOutput: 0.015, provider: 'anthropic' },
   'claude-3-opus': { contextWindow: 200000, maxOutput: 4096, vision: true, functions: true, jsonMode: false, costPer1kInput: 0.015, costPer1kOutput: 0.075, provider: 'anthropic' },
   'claude-3-haiku': { contextWindow: 200000, maxOutput: 4096, vision: true, functions: true, jsonMode: false, costPer1kInput: 0.00025, costPer1kOutput: 0.00125, provider: 'anthropic' },
+  'gemini-3.1-pro': { contextWindow: 1000000, maxOutput: 8192, vision: true, functions: true, jsonMode: true, costPer1kInput: 0.0025, costPer1kOutput: 0.01, provider: 'google' },
   'gemini-2.5-pro': { contextWindow: 1000000, maxOutput: 8192, vision: true, functions: true, jsonMode: true, costPer1kInput: 0.00125, costPer1kOutput: 0.005, provider: 'google' },
+  'gemini-2.5-flash': { contextWindow: 1000000, maxOutput: 8192, vision: true, functions: true, jsonMode: true, costPer1kInput: 0.00015, costPer1kOutput: 0.0006, provider: 'google' },
   'gemini-2.0-flash': { contextWindow: 1000000, maxOutput: 8192, vision: true, functions: true, jsonMode: true, costPer1kInput: 0.0001, costPer1kOutput: 0.0004, provider: 'google' },
   'deepseek-chat': { contextWindow: 65536, maxOutput: 8192, vision: false, functions: true, jsonMode: true, costPer1kInput: 0.00014, costPer1kOutput: 0.00028, provider: 'deepseek' },
   'deepseek-reasoner': { contextWindow: 65536, maxOutput: 8192, vision: false, functions: false, jsonMode: false, costPer1kInput: 0.00055, costPer1kOutput: 0.00219, provider: 'deepseek' },
@@ -20,16 +22,16 @@ const MODEL_SPECIFICS = {
 }
 
 const TASK_TYPE_MODEL_MAP = {
-  'creative-reasoning': ['claude-3-5-sonnet', 'gpt-4o', 'gemini-2.5-pro', 'claude-3-opus'],
-  'style-analysis': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-2.5-pro', 'gpt-4o-mini'],
-  'prompt-generation': ['gpt-4o-mini', 'claude-3-haiku', 'gemini-2.0-flash', 'deepseek-chat'],
-  'concept-expansion': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-2.5-pro', 'deepseek-reasoner'],
-  'motion-analysis': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-2.5-pro', 'deepseek-chat'],
-  'brief-generation': ['claude-3-5-sonnet', 'gpt-4o', 'gemini-2.5-pro', 'claude-3-opus'],
-  'reference-fusion': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-2.5-pro', 'deepseek-chat'],
-  'creative-direction': ['claude-3-5-sonnet', 'gpt-4o', 'gemini-2.5-pro', 'claude-3-haiku'],
-  'context-compression': ['gpt-4o-mini', 'claude-3-haiku', 'gemini-2.0-flash', 'deepseek-chat'],
-  'quick-response': ['gpt-4o-mini', 'claude-3-haiku', 'gemini-2.0-flash', 'mistral']
+  'creative-reasoning': ['claude-3-5-sonnet', 'gpt-4o', 'gemini-3.1-pro', 'gemini-2.5-pro', 'claude-3-opus'],
+  'style-analysis': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-3.1-pro', 'gemini-2.5-pro', 'gpt-4o-mini'],
+  'prompt-generation': ['gpt-4o-mini', 'claude-3-haiku', 'gemini-2.5-flash', 'gemini-2.0-flash', 'deepseek-chat'],
+  'concept-expansion': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-3.1-pro', 'gemini-2.5-pro', 'deepseek-reasoner'],
+  'motion-analysis': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-3.1-pro', 'gemini-2.5-pro', 'deepseek-chat'],
+  'brief-generation': ['claude-3-5-sonnet', 'gpt-4o', 'gemini-3.1-pro', 'gemini-2.5-pro', 'claude-3-opus'],
+  'reference-fusion': ['gpt-4o', 'claude-3-5-sonnet', 'gemini-3.1-pro', 'gemini-2.5-pro', 'deepseek-chat'],
+  'creative-direction': ['claude-3-5-sonnet', 'gpt-4o', 'gemini-3.1-pro', 'gemini-2.5-pro', 'claude-3-haiku'],
+  'context-compression': ['gpt-4o-mini', 'claude-3-haiku', 'gemini-2.5-flash', 'gemini-2.0-flash', 'deepseek-chat'],
+  'quick-response': ['gpt-4o-mini', 'claude-3-haiku', 'gemini-2.5-flash', 'gemini-2.0-flash', 'mistral']
 }
 
 class ModelCapabilityRegistry {

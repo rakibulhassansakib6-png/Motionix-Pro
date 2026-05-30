@@ -6,7 +6,7 @@ const BACKEND_URL = 'http://localhost:3001'
 const PROVIDERS = [
   { id: 'openai', label: 'OpenAI', models: ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'] },
   { id: 'anthropic', label: 'Anthropic', models: ['claude-3-5-sonnet', 'claude-3-opus', 'claude-3-haiku'] },
-  { id: 'google', label: 'Gemini', models: ['gemini-2.5-pro', 'gemini-2.0-flash'] },
+  { id: 'google', label: 'Gemini', models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3.1-pro', 'gemini-2.0-flash'] },
   { id: 'deepseek', label: 'DeepSeek', models: ['deepseek-chat', 'deepseek-reasoner'] },
   { id: 'ollama', label: 'Ollama', models: ['llama3', 'mistral', 'codellama'] }
 ]
@@ -30,8 +30,8 @@ const TASK_PROFILES = [
 
 export default function ModelRoutingCenter() {
   const { state, actions } = usePlugin()
-  const activeProvider = state.providerSettings?.activeProvider || 'openai'
-  const activeModel = state.providerSettings?.activeModel || 'gpt-4o'
+  const activeProvider = state.providerSettings?.activeProvider || 'google'
+  const activeModel = state.providerSettings?.activeModel || 'gemini-2.5-flash'
   const [taskProfiles, setTaskProfiles] = useState([])
   const [selectedTask, setSelectedTask] = useState(null)
   const taskRouting = state.taskRouting

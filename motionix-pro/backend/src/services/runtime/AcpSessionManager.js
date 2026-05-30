@@ -19,6 +19,23 @@ class AcpSessionManager extends EventEmitter {
     this._cleanedUp = false
   }
 
+  _computeStatusKey() {
+    if (this._healthState === 'failed') return 'offline'
+    if (this._fallbackMode || this._healthState === 'fallback_active') return 'fallback'
+    const ready = this.isInferenceReady()
+    if (this._healthState === 'degraded' && !ready && this._restartCount > 0) return 'recovering'
+    if (this._healthState === 'healthy' && ready) return 'ready'
+    if (this._healthState === 'healthy') return 'starting'
+    if (this._healthState === 'degraded' && ready) return 'ready'
+    return 'offline'
+  }
+
+  _emitStatus() {
+    const statusKey = this._computeStatusKey()
+    const diagnostics = this.getDiagnostics()
+    this.emit('runtime:status-change', { statusKey, diagnostics })
+  }
+
   async initialize() {
     if (this._cleanedUp) return false
 
@@ -29,6 +46,7 @@ class AcpSessionManager extends EventEmitter {
       this._fallbackMode = false
       this._healthState = 'healthy'
       this._startHealthChecks()
+      this._emitStatus()
       return true
     }
 
@@ -38,10 +56,12 @@ class AcpSessionManager extends EventEmitter {
       this._primaryMode = false
       this._fallbackMode = true
       this._healthState = 'fallback_active'
+      this._emitStatus()
       return true
     }
 
     this._healthState = 'failed'
+    this._emitStatus()
     return false
   }
 
@@ -62,6 +82,7 @@ class AcpSessionManager extends EventEmitter {
     this._lastHealthCheck = Date.now()
 
     if (this._primaryMode && this._acpBridge) {
+      if (this._acpBridge._modelChanging) return
       const procAlive = !this._acpBridge._cleanedUp && this._acpBridge._proc && !this._acpBridge._proc.killed && !this._acpBridge._procExited
       const timeSinceActivity = this._acpBridge.getTimeSinceLastActivity()
       const hung = procAlive && timeSinceActivity > 60000
@@ -75,20 +96,13 @@ class AcpSessionManager extends EventEmitter {
         const restarted = await this._acpBridge.connectRuntime()
         if (restarted) {
           this._healthState = 'degraded'
-          this.emit('runtime:degraded', {
-            runtime: 'acp',
-            restartCount: this._restartCount,
-            healthState: this._healthState
-          })
+          this._emitStatus()
         } else {
           this._fallbackToCli(hung ? 'acp_hung' : 'acp_unavailable')
         }
       } else if (this._healthState === 'degraded') {
         this._healthState = 'healthy'
-        this.emit('runtime:recovered', {
-          runtime: 'acp',
-          restartCount: this._restartCount
-        })
+        this._emitStatus()
       }
     }
 
@@ -113,12 +127,7 @@ class AcpSessionManager extends EventEmitter {
 
     this._activeBridge = this._cliBridge
 
-    this.emit('runtime:fallback', {
-      reason,
-      restartCount: this._restartCount,
-      healthState: this._healthState,
-      timestamp: Date.now()
-    })
+    this._emitStatus()
 
     this._startAcpRecovery()
   }
@@ -136,10 +145,7 @@ class AcpSessionManager extends EventEmitter {
         this._primaryMode = true
         this._fallbackMode = false
         this._healthState = 'degraded'
-        this.emit('runtime:recovered', {
-          runtime: 'acp',
-          restartCount: this._restartCount
-        })
+        this._emitStatus()
         this._stopAcpRecovery()
       }
     }, 60000)
@@ -163,10 +169,7 @@ class AcpSessionManager extends EventEmitter {
       this._primaryMode = true
       this._fallbackMode = false
       this._healthState = 'degraded'
-      this.emit('runtime:recovered', {
-        runtime: 'acp',
-        restartCount: this._restartCount
-      })
+      this._emitStatus()
       return true
     }
     return false
@@ -334,6 +337,7 @@ class AcpSessionManager extends EventEmitter {
     this._primaryMode = false
     this._fallbackMode = false
     this._healthState = 'failed'
+    this._emitStatus()
   }
 }
 

@@ -9,7 +9,7 @@ const provider = {
   api: {
     baseUrl: googleProvider.api.baseUrl,
     apiKey: googleProvider.api.apiKey,
-    models: (process.env.GEMINI_MODELS || process.env.GOOGLE_AI_MODELS || 'gemini-2.5-pro,gemini-2.0-flash').split(','),
+    models: (process.env.GEMINI_MODELS || process.env.GOOGLE_AI_MODELS || 'gemini-3.1-pro,gemini-2.5-pro,gemini-2.5-flash,gemini-2.0-flash').split(','),
     supportsVision: googleProvider.api.supportsVision,
     supportsStreaming: googleProvider.api.supportsStreaming,
   },

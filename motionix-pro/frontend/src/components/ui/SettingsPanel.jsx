@@ -4,7 +4,7 @@ import { usePlugin } from '../../contexts/PluginContext'
 const PROVIDERS = [
   { id: 'openai', label: 'OpenAI', models: ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'] },
   { id: 'anthropic', label: 'Anthropic', models: ['claude-3-5-sonnet', 'claude-3-opus', 'claude-3-haiku'] },
-  { id: 'google', label: 'Gemini', models: ['gemini-2.5-pro', 'gemini-2.0-flash'] },
+  { id: 'google', label: 'Gemini', models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3.1-pro', 'gemini-2.0-flash'] },
   { id: 'deepseek', label: 'DeepSeek', models: ['deepseek-chat', 'deepseek-reasoner'] },
   { id: 'openrouter', label: 'OpenRouter', models: ['openai/gpt-4o', 'anthropic/claude-3.5-sonnet'] },
   { id: 'ollama', label: 'Ollama', models: ['llama3', 'mistral', 'gemma'] }

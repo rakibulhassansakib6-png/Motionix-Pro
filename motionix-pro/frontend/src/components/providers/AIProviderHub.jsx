@@ -29,7 +29,7 @@ const STATE_COLORS = {
 const PROVIDER_CONFIGS = [
   { id: 'openai', label: 'OpenAI', models: ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'], color: '#10a37f', icon: 'O' },
   { id: 'anthropic', label: 'Anthropic', models: ['claude-3-5-sonnet', 'claude-3-opus', 'claude-3-haiku'], color: '#d97706', icon: 'C' },
-  { id: 'google', label: 'Gemini', models: ['gemini-2.5-pro', 'gemini-2.0-flash'], color: '#4285f4', icon: 'G' },
+  { id: 'google', label: 'Gemini', models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3.1-pro', 'gemini-2.0-flash'], color: '#4285f4', icon: 'G' },
   { id: 'deepseek', label: 'DeepSeek', models: ['deepseek-chat', 'deepseek-reasoner'], color: '#4f46e5', icon: 'D' },
   { id: 'ollama', label: 'Ollama (Local)', models: ['llama3', 'mistral', 'codellama'], color: '#64748b', icon: 'O' }
 ]
@@ -39,8 +39,8 @@ export default function AIProviderHub({ onSelectProvider }) {
   const { providers, runtimeState } = useAuth()
   const [expanded, setExpanded] = useState(null)
 
-  const currentProvider = state.providerSettings?.activeProvider || 'openai'
-  const currentModel = state.providerSettings?.activeModel || 'gpt-4o'
+  const currentProvider = state.providerSettings?.activeProvider || 'google'
+  const currentModel = state.providerSettings?.activeModel || 'gemini-2.5-flash'
 
   return React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: 8, padding: 6 } },
     React.createElement('div', { style: { fontSize: 10, color: '#64748b', textTransform: 'uppercase', letterSpacing: 1.2, padding: '2px 8px 4px' } }, 'AI Providers'),

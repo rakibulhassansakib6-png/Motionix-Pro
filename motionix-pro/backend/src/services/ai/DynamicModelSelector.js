@@ -86,11 +86,11 @@ class DynamicModelSelector {
     else score -= 1.0
 
     const taskScores = {
-      'creative-reasoning': { 'claude-3-5-sonnet': 3, 'gpt-4o': 2.5, 'gemini-2.5-pro': 2 },
-      'style-analysis': { 'gpt-4o': 3, 'claude-3-5-sonnet': 2.5, 'gemini-2.5-pro': 2 },
-      'prompt-generation': { 'gpt-4o-mini': 3, 'claude-3-haiku': 2.5, 'gemini-2.0-flash': 2 },
+      'creative-reasoning': { 'claude-3-5-sonnet': 3, 'gpt-4o': 2.5, 'gemini-2.5-pro': 2, 'gemini-3.1-pro': 2 },
+      'style-analysis': { 'gpt-4o': 3, 'claude-3-5-sonnet': 2.5, 'gemini-2.5-pro': 2, 'gemini-3.1-pro': 2 },
+      'prompt-generation': { 'gpt-4o-mini': 3, 'claude-3-haiku': 2.5, 'gemini-2.0-flash': 2, 'gemini-2.5-flash': 2.5 },
       'motion-analysis': { 'gpt-4o': 3, 'claude-3-5-sonnet': 2.5, 'deepseek-chat': 1.5 },
-      'quick-response': { 'gpt-4o-mini': 3, 'claude-3-haiku': 2.5, 'gemini-2.0-flash': 2, 'mistral': 1 }
+      'quick-response': { 'gpt-4o-mini': 3, 'claude-3-haiku': 2.5, 'gemini-2.0-flash': 2, 'gemini-2.5-flash': 2.5, 'mistral': 1 }
     }
     const taskBonus = taskScores[taskType]
     if (taskBonus && taskBonus[modelName]) score += taskBonus[modelName]

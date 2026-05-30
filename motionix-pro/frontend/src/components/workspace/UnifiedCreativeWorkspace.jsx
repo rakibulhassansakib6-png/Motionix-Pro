@@ -9,6 +9,7 @@ import SmartNotificationSystem from './SmartNotificationSystem'
 import CommandPaletteSystem from './CommandPaletteSystem'
 import InteractionAnimationLayer from './InteractionAnimationLayer'
 import WorkspaceThemeEngine from './WorkspaceThemeEngine'
+import GlobalQuickModelSwitcher from '../ui/GlobalQuickModelSwitcher'
 import AIProviderHub from '../providers/AIProviderHub'
 import ProviderLoginPanel from '../providers/ProviderLoginPanel'
 import ModelRoutingCenter from '../providers/ModelRoutingCenter'
@@ -81,9 +82,6 @@ export default function UnifiedCreativeWorkspace({ onCommand }) {
 
   const providerStatus = health ? Object.values(health).filter(h => h?.status === 'connected').length : 0
   const totalProviders = health ? Object.keys(health).length : 0
-  const activeModel = state.providerSettings?.activeModel || 'gpt-4o'
-  const activeProviderLabel = state.providerSettings?.activeProvider || 'openai'
-
   return React.createElement(WorkspaceThemeEngine, null,
     React.createElement(InteractionAnimationLayer, null,
       React.createElement(WorkspaceShellUI, {
@@ -92,7 +90,7 @@ export default function UnifiedCreativeWorkspace({ onCommand }) {
       },
         React.createElement(CompactTopBar, {
           expanded, setExpanded, activePanel, setActivePanel,
-          activeTab, setActiveTab, activeModel, activeProviderLabel,
+          activeTab, setActiveTab,
           providerStatus, totalProviders, state, actions,
           showDiagnostics, setShowDiagnostics
         }),
@@ -130,7 +128,7 @@ function IconBtn({ onClick, title, children, disabled, active }) {
   }, children)
 }
 
-function CompactTopBar({ expanded, setExpanded, activePanel, setActivePanel, activeTab, setActiveTab, activeModel, activeProviderLabel, providerStatus, totalProviders, state, actions, showDiagnostics, setShowDiagnostics }) {
+function CompactTopBar({ expanded, setExpanded, activePanel, setActivePanel, activeTab, setActiveTab, providerStatus, totalProviders, state, actions, showDiagnostics, setShowDiagnostics }) {
   const isView = !!activePanel
 
   return React.createElement('div', {
@@ -147,16 +145,7 @@ function CompactTopBar({ expanded, setExpanded, activePanel, setActivePanel, act
       React.createElement('span', { style: { fontSize: 10, color: '#475569', fontWeight: 400 } }, 'Pro')
     ),
     React.createElement('div', { style: { width: 1, height: 16, background: 'var(--border-default)', margin: '0 6px' } }),
-    React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 5 } },
-      React.createElement('div', {
-        style: {
-          width: 6, height: 6, borderRadius: '50%',
-          background: providerStatus > 0 ? '#22c55e' : '#475569',
-          boxShadow: providerStatus > 0 ? '0 0 8px rgba(34,197,94,0.4)' : 'none'
-        }
-      }),
-      React.createElement('span', { style: { fontSize: 10, color: '#64748b' } }, activeModel || 'no model')
-    ),
+    React.createElement(GlobalQuickModelSwitcher, { providerStatus }),
     React.createElement('div', { style: { flex: 1 } }),
     isView ? null : WORKFLOW_TABS.map(tab => {
       const isTabActive = activeTab === tab.id
@@ -447,11 +436,8 @@ function BriefTab({ compact }) {
           React.createElement('span', { style: { fontSize: 11, color: '#475569' } }, isThinking ? '\u00B7 Thinking...' : '\u00B7 Ready'),
           React.createElement('div', { style: { flex: 1 } }),
           React.createElement('div', {
-            style: { padding: '3px 10px', borderRadius: 4, background: 'rgba(59,130,246,0.1)', fontSize: 10, color: '#60a5fa', fontWeight: 500 }
-          }, 'gpt-4o'),
-          React.createElement('div', {
-            style: { padding: '3px 10px', borderRadius: 4, background: 'rgba(34,211,238,0.08)', fontSize: 10, color: '#22d3ee', fontWeight: 500 }
-          }, 'Cinematic v2')
+            style: { padding: '3px 10px', borderRadius: 4, background: 'rgba(148,163,184,0.08)', fontSize: 9, color: '#64748b', fontWeight: 400, letterSpacing: 0.5 }
+          }, 'Motionix V1')
         ),
         isThinking && React.createElement('div', {
           style: {

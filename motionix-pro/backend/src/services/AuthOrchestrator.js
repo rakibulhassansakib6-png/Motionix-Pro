@@ -20,8 +20,8 @@ const PROVIDER_CONFIG = {
     label: 'Gemini',
     baseUrl: 'https://generativelanguage.googleapis.com/v1',
     authMethods: ['api_key', 'cli_runtime'],
-    defaultModel: 'gemini-2.5-pro',
-    models: ['gemini-2.5-pro', 'gemini-2.0-flash']
+    defaultModel: 'gemini-2.5-flash',
+    models: ['gemini-3.1-pro', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.0-flash']
   },
   deepseek: {
     label: 'DeepSeek',

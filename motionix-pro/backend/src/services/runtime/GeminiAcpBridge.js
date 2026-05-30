@@ -42,6 +42,9 @@ class GeminiAcpBridge extends EventEmitter {
     this._restartCount = 0
     this._maxRestarts = 3
     this._stderrLog = []
+    this._model = null
+    this._modelChanging = false
+    this._modelChangePromise = null
   }
 
   async initialize() {
@@ -54,14 +57,16 @@ class GeminiAcpBridge extends EventEmitter {
     return this._spawnAndInitialize()
   }
 
-  async _spawnAndInitialize() {
+  async _spawnAndInitialize(model) {
     this._cleanedUp = false
     this._procExited = false
     this._initialized = false
     this._sessionId = null
 
+    this._model = model || 'gemini-2.0-flash'
     const binPath = this._binaryPath
-    const cmdLine = `${binPath.includes(' ') ? `"${binPath}"` : binPath} --acp --skip-trust -o json`
+    const modelArg = this._model !== 'gemini-2.0-flash' ? ` -m ${this._model}` : ''
+    const cmdLine = `${binPath.includes(' ') ? `"${binPath}"` : binPath} --acp --skip-trust -o json${modelArg}`
 
     this._proc = spawn(cmdLine, [], {
       shell: true,
@@ -147,7 +152,7 @@ class GeminiAcpBridge extends EventEmitter {
       return true
     } catch (err) {
       this._state.error = `ACP initialization failed: ${err.message}`
-      this._cleanup()
+      this._cleanup(true)
       return false
     }
   }
@@ -229,8 +234,6 @@ class GeminiAcpBridge extends EventEmitter {
         if (content && content.type === 'text' && content.text) {
           chunk = { text: content.text }
         }
-      } else if (updateType) {
-        chunk = { _activity: true, _activityType: updateType }
       }
 
       if (chunk) {
@@ -326,8 +329,9 @@ class GeminiAcpBridge extends EventEmitter {
     if (this._idleTimer.unref) this._idleTimer.unref()
   }
 
-  _cleanup() {
+  _cleanup(fromTransition = false) {
     if (this._cleanedUp) return
+    if (this._modelChanging && !fromTransition) return
     this._cleanedUp = true
 
     this._state.connected = false
@@ -381,6 +385,37 @@ class GeminiAcpBridge extends EventEmitter {
     this._sessionId = null
   }
 
+  async _ensureModel(model) {
+    model = model || 'gemini-2.0-flash'
+    if (model === this._model && this.isInferenceReady()) return
+
+    while (this._modelChanging) {
+      try {
+        await this._modelChangePromise
+      } catch {
+        // previous transition failed — continue to check or start own
+      }
+      if (model === this._model && this.isInferenceReady()) return
+    }
+
+    this._modelChanging = true
+    this._modelChangePromise = this._executeModelTransition(model)
+
+    try {
+      return await this._modelChangePromise
+    } finally {
+      this._modelChanging = false
+      this._modelChangePromise = null
+    }
+  }
+
+  async _executeModelTransition(model) {
+    this._cleanup(true)
+    await new Promise(r => setTimeout(r, 100))
+    const ok = await this._spawnAndInitialize(model)
+    if (!ok) throw new Error(`Failed to spawn ACP process with model: ${model}`)
+  }
+
   // ─── Public Interface ───
 
   isInferenceReady() {
@@ -402,7 +437,9 @@ class GeminiAcpBridge extends EventEmitter {
 
   async generate(model, prompt, options = {}) {
     const startTime = Date.now()
-    const iterable = this._createAsyncIterable(prompt, options)
+    const resolvedModel = model || 'gemini-2.0-flash'
+    if (resolvedModel !== 'gemini-2.0-flash') await this._ensureModel(resolvedModel)
+    const iterable = this._createAsyncIterable(prompt, { ...options, model: resolvedModel })
     const tokens = []
     for await (const chunk of iterable) {
       tokens.push(chunk.text || chunk)
@@ -411,19 +448,21 @@ class GeminiAcpBridge extends EventEmitter {
       provider: 'google',
       content: tokens.join(''),
       isStream: false,
-      model: model || 'gemini-2.0-flash',
+      model: resolvedModel,
       latency: Date.now() - startTime
     }
   }
 
   async streamGenerate(model, prompt, options = {}) {
     const startTime = Date.now()
-    const iterable = this._createAsyncIterable(prompt, options)
+    const resolvedModel = model || 'gemini-2.0-flash'
+    if (resolvedModel !== 'gemini-2.0-flash') await this._ensureModel(resolvedModel)
+    const iterable = this._createAsyncIterable(prompt, { ...options, model: resolvedModel })
     return {
       provider: 'google',
       content: iterable,
       isStream: true,
-      model: model || 'gemini-2.0-flash',
+      model: resolvedModel,
       latency: Date.now() - startTime
     }
   }
@@ -507,7 +546,8 @@ class GeminiAcpBridge extends EventEmitter {
     this._sendRequest('session/prompt', {
       sessionId: this._sessionId,
       prompt: [{ type: 'text', text: prompt }]
-    }, HARD_MAX_RUNTIME).then(() => {
+    }, HARD_MAX_RUNTIME)
+    .then(() => {
       streamState.done = true
       cleanupStream()
       this._activeStream = null
@@ -572,6 +612,14 @@ class GeminiAcpBridge extends EventEmitter {
   }
 
   async connectRuntime() {
+    if (this._modelChanging) {
+      try {
+        await this._modelChangePromise
+      } catch {
+        // model transition failed — continue to start fresh
+      }
+      if (this.isInferenceReady()) return true
+    }
     if (this.isInferenceReady()) return true
     if (!this._detected) return false
     if (this._proc && !this._proc.killed) {

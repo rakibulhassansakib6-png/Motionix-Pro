@@ -11,6 +11,34 @@ module.exports = (acpSessionManager) => {
     res.json(acpSessionManager.getDiagnostics())
   })
 
+  router.get('/events', (req, res) => {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive',
+      'X-Accel-Buffering': 'no'
+    })
+
+    const sendDiag = (diag) => {
+      try { res.write(`data: ${JSON.stringify(diag)}\n\n`) } catch {}
+    }
+
+    sendDiag(acpSessionManager.getDiagnostics())
+
+    const onStatusChange = ({ diagnostics }) => sendDiag(diagnostics)
+    acpSessionManager.on('runtime:status-change', onStatusChange)
+
+    const keepAlive = setInterval(() => {
+      try { res.write(`:keepalive\n\n`) } catch {}
+    }, 30000)
+    if (keepAlive.unref) keepAlive.unref()
+
+    req.on('close', () => {
+      acpSessionManager.off('runtime:status-change', onStatusChange)
+      clearInterval(keepAlive)
+    })
+  })
+
   router.post('/connect', async (req, res) => {
     try {
       const result = await acpSessionManager.connectRuntime()
@@ -40,6 +68,17 @@ module.exports = (acpSessionManager) => {
     } catch (error) {
       res.status(400).json({ error: error.message })
     }
+  })
+
+  router.post('/events/notify', (req, res) => {
+    const { event, data } = req.body || {}
+    if (event === 'model_changed') {
+      acpSessionManager.emit('runtime:status-change', {
+        statusKey: 'model_changed',
+        diagnostics: acpSessionManager.getDiagnostics()
+      })
+    }
+    res.json({ ok: true })
   })
 
   return router

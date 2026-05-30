@@ -6,7 +6,7 @@ class RealCinematicChatService {
 
   async processChat(params) {
     const { prompt, references, styleProfile, mood, conversationHistory, provider, model } = params
-    const messages = this._buildMessages(prompt, references, styleProfile, mood, conversationHistory)
+    const messages = this._buildMessages(prompt, references, styleProfile, mood, conversationHistory, provider, model)
     const type = this._classifyPrompt(prompt)
 
     let result = null
@@ -15,7 +15,7 @@ class RealCinematicChatService {
       try {
         result = await this.providerManager.generate(
           provider,
-          model || 'gpt-4o',
+          model || 'gemini-2.5-flash',
           this._assemblePrompt(messages),
           { maxTokens: 4096, temperature: 0.7, stream: false }
         )
@@ -111,9 +111,11 @@ class RealCinematicChatService {
     return 'general'
   }
 
-  _getSystemPrompt(type) {
+  _getSystemPrompt(type, provider, model) {
+    const context = `\n\nSYSTEM CONTEXT\nCurrent Provider:\n${provider || 'unknown'}\n\nCurrent Model:\n${model || 'unknown'}\n\nInstructions:\n- Use these values if the user asks about provider or model.\n- Never invent provider names.\n- Never invent model names.\n- Never guess runtime information.\n- If runtime information is unavailable, explicitly say so.`
+
     if (type === 'general') {
-      return `You are Motionix Pro — a friendly and knowledgeable AI assistant integrated with a cinematic motion design platform.
+      return `You are Motionix Pro — a friendly and knowledgeable AI assistant integrated with a cinematic motion design platform.${context}
 
 Your role:
 - Answer questions conversationally and helpfully
@@ -125,7 +127,7 @@ Your role:
     }
 
     if (type === 'motion') {
-      return `You are Motionix Pro's Motion Specialist — an expert in animation, motion graphics, and kinetic design.
+      return `You are Motionix Pro's Motion Specialist — an expert in animation, motion graphics, and kinetic design.${context}
 
 Your role:
 - Generate detailed motion specifications
@@ -140,7 +142,7 @@ CRITICAL RULES:
     }
 
     if (type === 'task') {
-      return `You are Motionix Pro's Structured Task Engine — responsible for generating precise, structured outputs.
+      return `You are Motionix Pro's Structured Task Engine — responsible for generating precise, structured outputs.${context}
 
 Your role:
 - Process task requests and generate structured results
@@ -150,7 +152,7 @@ Your role:
 
     }
 
-    return `You are Motionix Pro's AI Creative Director — an expert cinematic motion designer integrated with After Effects.
+    return `You are Motionix Pro's AI Creative Director — an expert cinematic motion designer integrated with After Effects.${context}
 
 Your role:
 - Analyze creative prompts and generate structured cinematic direction
@@ -202,12 +204,12 @@ Required JSON schema:
 }`
   }
 
-  _buildMessages(prompt, references, styleProfile, mood, conversationHistory) {
+  _buildMessages(prompt, references, styleProfile, mood, conversationHistory, provider, model) {
     let type = this._classifyPrompt(prompt)
     if (type !== 'general' && ((references && references.length > 0) || styleProfile || mood)) {
       type = 'cinematic'
     }
-    const systemPrompt = this._getSystemPrompt(type)
+    const systemPrompt = this._getSystemPrompt(type, provider, model)
 
     const messages = [{ role: 'system', content: systemPrompt }]
 
@@ -366,7 +368,7 @@ Required JSON schema:
         }
       }
       return {
-        message: `I understand you're asking about "${prompt}". To give you the best response, could you connect an AI provider like OpenAI or Anthropic? Once connected, I'll be able to have a full conversation with you.`,
+        message: `I understand you're asking about "${prompt}". To give you the best response, could you connect an AI provider? Once connected, I'll be able to have a full conversation with you.`,
         _source: 'local-fallback',
         _degraded: true,
         _templateBased: true,
