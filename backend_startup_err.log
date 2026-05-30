@@ -1,6 +1,0 @@
-[Orchestrator] promptOptimizationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental optimization) — will lazily construct on first getComponent() access
-[Orchestrator] agentPreparationLayer DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental agent system) — will lazily construct on first getComponent() access
-[Orchestrator] taskGraphPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental task graph) — will lazily construct on first getComponent() access
-[Orchestrator] toolExecutionPreparation DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental tool execution) — will lazily construct on first getComponent() access
-[Orchestrator] futureAutonomousHooks DEFERRED (classified DEAD/EXPERIMENTAL: NEVER INVOKED — experimental hooks system) — will lazily construct on first getComponent() access
-[Orchestrator] 5 DEAD/EXPERIMENTAL systems deferred from EAGER init. Lazy construction on first access only.

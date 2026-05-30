@@ -1,3 +1,0 @@
-Motionix Pro backend running on port 3001
-Pipeline started: motion_generation_1779639996557
-Pipeline complete: motion_generation_1779639996557
